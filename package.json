@@ -1,0 +1,36 @@
+{
+  "name": "electron-auto-update",
+  "version": "1.0.0",
+  "description": "Minimal Electron app with GitHub auto-update",
+  "main": "main.js",
+  "author": "Sam",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^32.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/staemail/electron-auto-update.git"
+  },
+  "build": {
+    "appId": "com.sam.autoupdate",
+    "productName": "AutoUpdateApp",
+    "win": {
+      "target": "nsis"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "staemail",
+        "repo": "electron-auto-update"
+      }
+    ]
+  }
+}

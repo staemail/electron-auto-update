@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Auto Update App</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 30px; background:#1e1e2e; color:#eee; }
+    h1 { margin: 0 0 6px; }
+    .version { color:#9aa; margin-bottom: 20px; }
+    button { background:#5b8def; color:white; border:none; padding:10px 18px; font-size:14px; border-radius:6px; cursor:pointer; margin-right:8px; }
+    button:disabled { background:#444; cursor:not-allowed; }
+    #status { margin-top: 20px; padding: 12px; background:#2a2a3e; border-radius:6px; min-height: 22px; }
+  </style>
+</head>
+<body>
+  <h1>Auto Update App</h1>
+  <div class="version" id="version">version: ...</div>
+
+  <button id="checkBtn">Check for updates</button>
+  <button id="downloadBtn" disabled>Download update</button>
+  <button id="installBtn" disabled>Install &amp; restart</button>
+
+  <div id="status">Ready.</div>
+
+  <script>
+    const statusEl = document.getElementById('status');
+    const versionEl = document.getElementById('version');
+    const checkBtn = document.getElementById('checkBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const installBtn = document.getElementById('installBtn');
+
+    function setStatus(msg) { statusEl.textContent = msg; }
+
+    api.getVersion().then(v => versionEl.textContent = `version: ${v}`);
+
+    api.onStatus(setStatus);
+
+    api.onUpdateAvailable((v) => {
+      setStatus(`Update available: ${v}`);
+      downloadBtn.disabled = false;
+    });
+
+    api.onUpdateDownloaded(() => {
+      setStatus('Update downloaded. Click Install & restart.');
+      installBtn.disabled = false;
+      downloadBtn.disabled = true;
+    });
+
+    checkBtn.addEventListener('click', () => api.checkForUpdates());
+    downloadBtn.addEventListener('click', () => api.downloadUpdate());
+    installBtn.addEventListener('click', () => api.quitAndInstall());
+  </script>
+</body>
+</html>
